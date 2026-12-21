@@ -1,6 +1,6 @@
 {
   "name": "react-confirm-popup",
-  "version": "2.0.0-beta.0",
+  "version": "2.0.0",
   "description": "Beautiful, accessible confirm dialogs for React. await confirm() from anywhere, zero dependencies.",
   "repository": {
     "type": "git",

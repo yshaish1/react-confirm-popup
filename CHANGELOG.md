@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0
+## 2.0.0 (2026-12-21)
 
 A full rewrite. Existing 1.x props keep working.
 
