@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["**", "!**/*.md", "!dist", "!playground/dist", "!package-lock.json"] },
+  "formatter": { "indentStyle": "space", "lineWidth": 110 },
+  "linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
+}

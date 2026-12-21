@@ -1,48 +1,84 @@
 {
   "name": "react-confirm-popup",
-  "version": "1.1.3",
-  "description": "React Component For Confirm Popup",
-  "repository": "https://github.com/yshaish1/react-confirm-popup",
+  "version": "2.0.0-beta.0",
+  "description": "Beautiful, accessible confirm dialogs for React. await confirm() from anywhere, zero dependencies.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yshaish1/react-confirm-popup.git"
+  },
+  "homepage": "https://github.com/yshaish1/react-confirm-popup#readme",
+  "bugs": "https://github.com/yshaish1/react-confirm-popup/issues",
   "license": "MIT",
   "author": "Yossi Shaish (Mittinga)",
-  "main": "lib/index.js",
-  "types": "lib/index.d.ts",
-  "scripts": {
-    "test": "jest --config jestconfig.json",
-    "build": "tsc && copyfiles -u 1 src/**/*.css lib/",
-    "format": "prettier --write \"src/**/*.tsx\"",
-    "lint": "tslint -p tsconfig.json",
-    "prepare": "npm run build",
-    "prepublishOnly": "npm test && npm run lint",
-    "preversion": "npm run lint",
-    "version": "npm run format && git add -A src",
-    "postversion": "git push && git push --tags"
-  },
-  "files": [
-    "lib/**/*"
+  "type": "module",
+  "sideEffects": [
+    "*.css"
   ],
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite playground",
+    "build": "tsdown",
+    "build:playground": "vite build playground",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:package": "publint --strict && attw --pack . --exclude-entrypoints styles.css",
+    "size": "size-limit",
+    "prepublishOnly": "npm run build"
+  },
   "keywords": [
     "react",
-    "confirm popup",
-    "react component",
-    "react popup",
+    "confirm",
+    "confirmation",
+    "dialog",
+    "modal",
     "popup",
-    "confirm"
+    "popover",
+    "alert",
+    "alertdialog",
+    "window.confirm",
+    "react-component",
+    "accessible",
+    "typescript"
+  ],
+  "size-limit": [
+    {
+      "path": "dist/index.js",
+      "limit": "6 kB",
+      "gzip": true,
+      "ignore": [
+        "react",
+        "react-dom"
+      ]
+    }
   ],
   "devDependencies": {
-    "@types/jest": "^27.4.0",
-    "@types/react": "^17.0.38",
-    "copyfiles": "^2.4.1",
-    "css-loader": "^6.7.3",
-    "jest": "^27.4.7",
-    "prettier": "^2.5.1",
-    "rimraf": "^3.0.2",
-    "ts-jest": "^27.1.3",
-    "tslint": "^6.1.3",
-    "tslint-config-prettier": "^1.18.0",
-    "typescript": "^4.5.4"
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@biomejs/biome": "^2.6.11",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@tsdown/css": "^0.23.11",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "size-limit": "^14.3.0",
+    "tsdown": "^0.23.11",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "vitest-browser-react": "^2.3.0"
   },
-  "dependencies": {
-    "react": "^18.2.0"
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
   }
 }

@@ -1,3 +1,0 @@
-test('React Confirm Popup', () => {
-
-});
