@@ -10,7 +10,7 @@
 
 <img src="https://raw.githubusercontent.com/yshaish1/react-confirm-popup/main/media/demo.gif" width="720" alt="A delete button opens a confirm dialog, shown in the clean, glass, brutalist and terminal themes" />
 
-[**Try it on StackBlitz**](https://stackblitz.com/github/yshaish1/react-confirm-popup/tree/main?startScript=dev)
+[**Try it on StackBlitz**](https://stackblitz.com/github/yshaish1/react-confirm-popup/tree/main/playground?file=main.tsx)
 
 </div>
 
