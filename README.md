@@ -184,6 +184,26 @@ Only on the component:
 | `trigger` | `ReactElement` | Opens the popup. Its own `onClick` still runs, and `event.preventDefault()` there keeps the popup closed |
 | `onCancel` | `() => unknown` | Runs when the user cancels |
 
+## How it compares
+
+| | react-confirm-popup 2.0 | [react-confirm-alert](https://github.com/GA-MO/react-confirm-alert) 3.3 | [react-confirm](https://github.com/haradakunihiko/react-confirm) 0.5 | [material-ui-confirm](https://github.com/jonatanklosko/material-ui-confirm) 4.0 |
+| --- | --- | --- | --- | --- |
+| `await confirm()` | ✅ | ✅ | ✅ | ✅ |
+| Works without a provider | ✅ | ✅ | ✅ | ❌ |
+| Ready-made design | 4 themes | 1 | You build it | Material UI |
+| Styles load by themselves | ✅ | CSS import | You write them | ✅ |
+| Dark mode | Follows `color-scheme` | `.dark` class or `data-theme` | You build it | From your MUI theme |
+| Loading state for promises | ✅ | ✅ | You build it | ❌ |
+| Type a word to confirm | ✅ | ❌ | You build it | ✅ |
+| Hold to confirm | ✅ | ❌ | You build it | ❌ |
+| Popover next to the button | ✅ | ❌ | You build it | ❌ |
+| Alert and prompt dialogs | ❌ | ✅ | You build it | ❌ |
+| Size of `confirm`, gzipped | 5 kB with styles | 4 kB + 3 kB CSS | 2.5 kB without UI | 3 kB + Material UI |
+
+**Pick another one if** you also need alert and prompt dialogs (react-confirm-alert), already have your own dialog component (react-confirm), or build with Material UI (material-ui-confirm).
+
+<sub>Checked in December 2026 against each package's docs and types. ❌ means not built in. Sizes were measured the same way, without React. Something wrong? Please open an issue.</sub>
+
 ## Browsers
 
 Tested in Chromium, Firefox and WebKit, on React 18 and 19. The styles use `light-dark()` and `:has()`, so you need Chrome or Edge 123, Firefox 121 or Safari 17.5, or newer.
