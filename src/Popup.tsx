@@ -16,6 +16,7 @@ import { createPortal } from "react-dom";
 import { place } from "./position";
 import { injectStyles } from "./styles";
 import type { ConfirmLabels, ConfirmOptions } from "./types";
+import { unwrap } from "./unwrap";
 
 const EXIT_MS = 180;
 
@@ -199,7 +200,8 @@ export function Popup({
     },
   };
 
-  const button = (content: ReactNode, kind: "cancel" | "confirm") => {
+  const button = (raw: ReactNode, kind: "cancel" | "confirm") => {
+    const content = unwrap(raw);
     const isConfirm = kind === "confirm";
     const onClick = isConfirm ? confirm : cancel;
     const extra = isConfirm ? holdProps : undefined;

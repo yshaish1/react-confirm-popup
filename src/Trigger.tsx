@@ -2,15 +2,17 @@ import { cloneElement, useState } from "react";
 import { withDefaults } from "./confirm";
 import { Popup } from "./Popup";
 import type { ReactConfirmPopupProps } from "./types";
+import { unwrap } from "./unwrap";
 
 /** Wraps a trigger element and asks for confirmation when it is clicked. */
 export function ReactConfirmPopup({
-  trigger,
+  trigger: rawTrigger,
   onCancel,
   onConfirmClicked,
   onCancelClicked,
   ...options
 }: ReactConfirmPopupProps) {
+  const trigger = unwrap(rawTrigger);
   const [open, setOpen] = useState<{ anchor: Element | null }>();
   const [count, setCount] = useState(0);
 

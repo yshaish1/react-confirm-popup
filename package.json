@@ -11,6 +11,23 @@
   "license": "MIT",
   "author": "Yossi Shaish (Mittinga)",
   "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.cts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
   "sideEffects": [
     "*.css"
   ],
@@ -27,7 +44,8 @@
     "test": "vitest run",
     "check:package": "publint --strict && attw --pack . --exclude-entrypoints styles.css",
     "size": "size-limit",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test:react18": "REACT=18 vitest run"
   },
   "keywords": [
     "react",

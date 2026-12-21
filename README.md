@@ -1,106 +1,204 @@
-<h1 align="center">
-   <b>
-        <a href="https://github.com/yshaish1/react-confirm-popup">React Confirm Popup</a><br>
-    </b>
-</h1>
-
-<p align="center">React component for Confirm Popup</p>
-
-<p align="center">
-    <a href="https://github.com/yshaish1/react-confirm-popup"><b>Github</b></a> •
-    <a href="https://www.npmjs.com/package/react-confirm-popup"><b>npm</b></a>
-</p>
-
 <div align="center">
 
+# react-confirm-popup
+
+**Confirm dialogs for React that you can simply `await`.**
+
 [![npm version](https://img.shields.io/npm/v/react-confirm-popup.svg?style=flat-square)](https://www.npmjs.com/package/react-confirm-popup)
-[![npm downloads](https://img.shields.io/npm/dm/react-confirm-popup.svg?style=flat-square)](https://npm-stat.com/charts.html?package=react-confirm-popup)
-[![Known Vulnerabilities](https://snyk.io/test/npm/react-confirm-popup/badge.svg)](https://snyk.io/test/npm/react-confirm-popup)
+[![npm downloads](https://img.shields.io/npm/dm/react-confirm-popup.svg?style=flat-square)](https://www.npmjs.com/package/react-confirm-popup)
+[![CI](https://img.shields.io/github/actions/workflow/status/yshaish1/react-confirm-popup/ci.yml?branch=main&style=flat-square)](https://github.com/yshaish1/react-confirm-popup/actions)
 
+<img src="https://raw.githubusercontent.com/yshaish1/react-confirm-popup/main/media/demo.gif" width="720" alt="A delete button opens a confirm dialog, shown in the clean, glass, brutalist and terminal themes" />
 
-![](https://github.com/yshaish1/react-confirm-popup/blob/main/package/react-confirm-popup.gif?raw=true)
+[**Try it on StackBlitz**](https://stackblitz.com/github/yshaish1/react-confirm-popup/tree/main?startScript=dev)
 
 </div>
 
-## Features
+```tsx
+import { confirm } from "react-confirm-popup";
 
-- Create popup for confirm actions with React.js.
-- Custom trigger button.
-- Custom Confirm/Cancel functions.
-- Modern UI
-
-## Browser Support
-
-![Chrome](https://raw.githubusercontent.com/alrra/browser-logos/main/src/chrome/chrome_48x48.png) | ![Firefox](https://raw.githubusercontent.com/alrra/browser-logos/main/src/firefox/firefox_48x48.png) | ![Safari](https://raw.githubusercontent.com/alrra/browser-logos/main/src/safari/safari_48x48.png) | ![Opera](https://raw.githubusercontent.com/alrra/browser-logos/main/src/opera/opera_48x48.png) | ![Edge](https://raw.githubusercontent.com/alrra/browser-logos/main/src/edge/edge_48x48.png) | ![IE](https://raw.githubusercontent.com/alrra/browser-logos/master/src/archive/internet-explorer_9-11/internet-explorer_9-11_48x48.png) |
---- | --- | --- | --- | --- | --- |
-Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | Latest ✔ | 11 ✔ |
-
-## Installing
-
-### Package manager
-
-Using npm:
-
-```bash
-$ npm install react-confirm-popup
-```
-
-Using yarn:
-
-```bash
-$ yarn add react-confirm-popup
-```
-
-Once the package is installed, you can import the library using `import` approach:
-
-```js
-import ReactConfirmPopup from 'react-confirm-popup';
-```
-> **Note** `next.js` for next.js projects you need to add the this code to `next.config.js` 
-> to make sure the project will build with no errors.
-
-```js
-if (typeof require !=== "undefined") {
-  require.extensions[".css"] = (file) => {}
+if (await confirm({ title: "Delete this project?", tone: "danger" })) {
+  deleteProject();
 }
 ```
 
-## Example
+No provider, no CSS import, no state to manage.
 
-```js
-import React from 'react';
-import ReactConfirmPopup from 'react-confirm-popup';
+- **Two ways to use it:** `await confirm()` from anywhere, or a component around your button.
+- **Four themes** in light and dark: clean, glass, brutalist, terminal.
+- **Extra safety when you need it:** type a word, or hold the button.
+- **Loading and error states** when you return a promise.
+- **Accessible:** native `<dialog>`, focus handling, keyboard and screen reader support, reduced motion, RTL.
+- **Small:** 5 kB gzipped with styles, zero dependencies.
 
-function App() {
-  return (
-    <ReactConfirmPopup trigger={<button>Click Here</button>} />
-  );
-}
+## Install
 
-export default App;
+```bash
+npm install react-confirm-popup
 ```
 
-Advanced use 
+Needs React 18 or newer. Works with Next.js, Vite and any other bundler without configuration.
 
-```js
+## Usage
+
+### Function
+
+```tsx
+const ok = await confirm("Leave without saving?");
+```
+
+`confirm()` resolves to `true` or `false`. Cancel, Escape and clicking outside all give `false`. Call it in the browser: from an event handler or an effect.
+
+### Component
+
+```tsx
+import ReactConfirmPopup from "react-confirm-popup";
+
 <ReactConfirmPopup
-    trigger={<button>Click Here</button>}
-    title="Are you sure you want to delete?"
-    text={
-        <div className="">
-        Are you sure you should delete these items permanently?
-        </div>
-    }
-    confirmText="Yea! sure"
-    cancelText="Nope!"
-    onConfirmClicked={someConfirmHandleFunction}
-    onCancelClicked={someCancelHandleFunction}
-    />
+  trigger={<button>Delete</button>}
+  title="Delete this project?"
+  tone="danger"
+  onConfirm={deleteProject}
+/>;
 ```
+
+## Recipes
+
+### Wait for the server
+
+Return a promise from `onConfirm`. The button shows a spinner until it settles. If it rejects, the popup stays open, shows the error's message and lets the user try again.
+
+```tsx
+await confirm({
+  title: "Delete account?",
+  tone: "danger",
+  onConfirm: async () => {
+    const response = await fetch("/api/account", { method: "DELETE" });
+    if (!response.ok) throw new Error("Could not delete the account. Try again.");
+  },
+});
+```
+
+### Type a word to unlock
+
+```tsx
+await confirm({ title: "Delete production?", tone: "danger", typeToConfirm: "production" });
+```
+
+### Hold to confirm
+
+```tsx
+await confirm({ title: "Send to 12,000 people?", confirmText: "Send", holdToConfirm: 1200 });
+```
+
+Works with a pointer, Space and Enter. Screen reader clicks, which cannot hold, confirm in two steps.
+
+### Popover next to the button
+
+```tsx
+<ReactConfirmPopup trigger={<button>Remove</button>} title="Remove this row?" mode="popover" onConfirm={remove} />;
+
+// or
+onClick={async (event) => {
+  if (await confirm({ title: "Remove this row?", mode: "popover", anchor: event.currentTarget })) remove();
+}}
+```
+
+On phones it opens as a bottom sheet.
+
+### Defaults for the whole app
+
+`ConfirmHost` is optional. Render it once to set defaults, and to use your own React context inside `confirm()` content.
+
+```tsx
+import { ConfirmHost } from "react-confirm-popup";
+
+<ConfirmHost theme="glass" cancelText="Go back" />;
+```
+
+### Your brand
+
+```css
+.rcp {
+  --rcp-accent: #5b3bd1;
+  --rcp-accent-fg: #fff;
+  --rcp-radius: 12px;
+}
+```
+
+Other variables: `--rcp-bg`, `--rcp-fg`, `--rcp-muted`, `--rcp-border`, `--rcp-danger`, `--rcp-danger-fg`, `--rcp-error`, `--rcp-cancel`, `--rcp-field`, `--rcp-font`, `--rcp-button-border`, `--rcp-button-radius`, `--rcp-shadow`, `--rcp-backdrop`, `--rcp-blur`.
+
+You can also pass your own button elements as `confirmText` and `cancelText`.
+
+### Dark mode
+
+By default the popup follows your page's CSS [`color-scheme`](https://developer.mozilla.org/docs/Web/CSS/color-scheme). If your dark mode is only a class, add `color-scheme: dark` to it, or pass `colorScheme="dark"`.
+
+### Other languages
+
+```tsx
+<ConfirmHost
+  title="בטוח?"
+  confirmText="אישור"
+  cancelText="ביטול"
+  labels={{ type: (word) => <>יש להקליד {word}</>, hold: "להמשיך ללחוץ", again: "ללחוץ שוב", error: "משהו השתבש" }}
+/>
+```
+
+Right-to-left layout follows the page's `dir`.
+
+### Strict Content Security Policy
+
+If your policy blocks inline styles, import the stylesheet yourself. The automatic one is then skipped.
+
+```tsx
+import "react-confirm-popup/styles.css";
+```
+
+## Options
+
+The same options work in `confirm()`, on the component, and (except `anchor` and `onConfirm`) on `ConfirmHost`.
+
+| Option | Type | Default | |
+| --- | --- | --- | --- |
+| `title` | `ReactNode` | `"Are you sure?"` | Heading |
+| `text` | `ReactNode` | | Details under the heading |
+| `confirmText` | `ReactNode` | `"Confirm"` | Label, or your own button element |
+| `cancelText` | `ReactNode` | `"Cancel"` | Label, or your own button element |
+| `tone` | `"default" \| "danger"` | `"default"` | Danger is red and focuses Cancel first |
+| `theme` | `"clean" \| "glass" \| "brutalist" \| "terminal"` | `"clean"` | The look |
+| `colorScheme` | `"auto" \| "light" \| "dark"` | `"auto"` | Auto follows the page's `color-scheme` |
+| `mode` | `"dialog" \| "popover"` | `"dialog"` | Centered, or next to the anchor |
+| `anchor` | `Element` | | What a `confirm()` popover points to |
+| `typeToConfirm` | `string` | | Word the user must type |
+| `holdToConfirm` | `number` | | Milliseconds to hold the button |
+| `dismissible` | `boolean` | `true` | Escape and outside clicks cancel |
+| `onConfirm` | `() => unknown` | | May return a promise |
+| `labels` | `object` | English | Helper texts: `type`, `hold`, `again`, `error` |
+| `className` | `string` | | Extra class for the dialog |
+
+Only on the component:
+
+| Prop | Type | |
+| --- | --- | --- |
+| `trigger` | `ReactElement` | Opens the popup. Its own `onClick` still runs, and `event.preventDefault()` there keeps the popup closed |
+| `onCancel` | `() => unknown` | Runs when the user cancels |
+
+## Browsers
+
+Tested in Chromium, Firefox and WebKit, on React 18 and 19. The styles use `light-dark()` and `:has()`, so you need Chrome or Edge 123, Firefox 121 or Safari 17.5, or newer.
+
+## Upgrading from 1.x
+
+Your existing props keep working, including `onConfirmClicked` and `onCancelClicked`. See the [changelog](CHANGELOG.md) for what changed, and delete the `next.config.js` workaround if you added it.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Run `npm run dev` for the playground.
 
 ## Credits
 
-Thanks to my family and friends for the support all over the years
+Thanks to my family and friends for the support all over the years.
 
 ## License
 

@@ -1,4 +1,4 @@
-import { createContext, StrictMode, useContext } from "react";
+import { createContext, lazy, type ReactElement, StrictMode, Suspense, useContext } from "react";
 import { afterEach, expect, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
@@ -85,6 +85,25 @@ test("the trigger's own onClick runs and can prevent opening", async () => {
   await open();
   expect(own).toHaveBeenCalledTimes(1);
   await gone();
+});
+
+test("elements that arrive lazily from a server component", async () => {
+  const fromServer = (element: ReactElement) =>
+    lazy(() => Promise.resolve({ default: element as never })) as unknown as ReactElement;
+  const onConfirm = vi.fn();
+  await render(
+    <Suspense>
+      <ReactConfirmPopup
+        trigger={fromServer(trigger)}
+        confirmText={fromServer(<button type="button">Go</button>)}
+        onConfirm={onConfirm}
+      />
+    </Suspense>,
+  );
+  await open();
+  await button("Go").click();
+  await gone();
+  expect(onConfirm).toHaveBeenCalledTimes(1);
 });
 
 test("clicks inside the popup do not reach the trigger's parents", async () => {
